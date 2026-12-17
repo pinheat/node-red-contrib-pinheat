@@ -1,0 +1,27 @@
+# Publishes to npm with provenance when a version tag (v0.2.0, ...) is pushed. npm trusted
+# publishing: no token is stored anywhere. One-time setup on npmjs.com, in the package's
+# settings under "Trusted publisher": GitHub Actions, organization pinheat, repository
+# node-red-contrib-pinheat, workflow publish.yml. (npm only allows this once the package exists,
+# so 0.1.0 was published by hand.)
+
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm publish --provenance --access public

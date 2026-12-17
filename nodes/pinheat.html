@@ -1,0 +1,153 @@
+<script type="text/javascript">
+  RED.nodes.registerType("pinheat-account", {
+    category: "config",
+    defaults: { name: { value: "" } },
+    credentials: { apiKey: { type: "password" } },
+    label: function () {
+      return this.name || "PinHeat account";
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="pinheat-account">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="Name" />
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-apiKey"><i class="fa fa-key"></i> API key</label>
+    <input type="password" id="node-config-input-apiKey" placeholder="ph_live_..." />
+  </div>
+  <div class="form-tips">
+    Create a key on the API page of the PinHeat dashboard. Scans spend points from this account, so keep the key private.
+  </div>
+</script>
+
+<script type="text/html" data-help-name="pinheat-account">
+  <p>The PinHeat account that <b>pinheat scan</b> nodes spend points from.</p>
+  <h3>References</h3>
+  <ul>
+    <li><a href="https://pinheat.com/docs/node-red">PinHeat Node-RED guide</a></li>
+    <li><a href="https://pinheat.com/dashboard/api">Create an API key</a></li>
+  </ul>
+</script>
+
+<script type="text/javascript">
+  RED.nodes.registerType("pinheat-scan", {
+    category: "network",
+    color: "#FDB96B",
+    defaults: {
+      name: { value: "" },
+      operation: { value: "run" },
+      account: { value: "", type: "pinheat-account", required: false },
+      business: { value: "" },
+      country: { value: "US" },
+      keyword: { value: "" },
+      grid: { value: "5" },
+      spacing: { value: "1" },
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "pinheat.svg",
+    paletteLabel: "pinheat scan",
+    label: function () {
+      return this.name || (this.operation === "get" ? "pinheat get scan" : "pinheat scan");
+    },
+    oneditprepare: function () {
+      $("#node-input-operation")
+        .on("change", function () {
+          $(".pinheat-run").toggle($(this).val() !== "get");
+        })
+        .trigger("change");
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="pinheat-scan">
+  <div class="form-row">
+    <label for="node-input-operation"><i class="fa fa-cog"></i> Operation</label>
+    <select id="node-input-operation">
+      <option value="run">Run a scan</option>
+      <option value="get">Get a scan (free)</option>
+    </select>
+  </div>
+  <div class="pinheat-run">
+    <div class="form-row">
+      <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+      <input type="text" id="node-input-account" />
+    </div>
+    <div class="form-row">
+      <label for="node-input-business"><i class="fa fa-map-marker"></i> Business</label>
+      <input type="text" id="node-input-business" placeholder="e.g. Franklin Barbecue Austin, or msg.business" />
+    </div>
+    <div class="form-row">
+      <label for="node-input-country">Country</label>
+      <input type="text" id="node-input-country" placeholder="US" style="width: 80px" />
+    </div>
+    <div class="form-row">
+      <label for="node-input-keyword"><i class="fa fa-search"></i> Keyword</label>
+      <input type="text" id="node-input-keyword" placeholder="e.g. bbq, or msg.keyword" />
+    </div>
+    <div class="form-row">
+      <label for="node-input-grid"><i class="fa fa-th"></i> Grid</label>
+      <select id="node-input-grid">
+        <option value="3">3 × 3 (9 points)</option>
+        <option value="5">5 × 5 (25 points)</option>
+        <option value="7">7 × 7 (49 points)</option>
+        <option value="9">9 × 9 (81 points)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="node-input-spacing">Spacing</label>
+      <select id="node-input-spacing">
+        <option value="0.5">0.5 km</option>
+        <option value="1">1 km</option>
+        <option value="2">2 km</option>
+        <option value="3">3 km</option>
+        <option value="5">5 km</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="pinheat-scan">
+  <p>Checks where a business ranks on Google Maps from a grid of points around it, or reads a finished scan.</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt class="optional">business <span class="property-type">string</span></dt>
+    <dd>Business name and city, plus the street if it has several locations. Overrides the node's setting.</dd>
+    <dt class="optional">keyword <span class="property-type">string</span></dt>
+    <dd>The search a customer types, for example <code>pizza</code>. Overrides the node's setting.</dd>
+    <dt class="optional">country <span class="property-type">string</span></dt>
+    <dd>Two-letter country code of the business. Overrides the node's setting.</dd>
+    <dt class="optional">cid <span class="property-type">string</span></dt>
+    <dd>Google Maps id of the right business, when an earlier message listed several matches.</dd>
+    <dt class="optional">scanId <span class="property-type">string</span></dt>
+    <dd><i>Get a scan</i> only: the scan id or its <code>pinheat.com/s/</code> link. <code>msg.payload</code> works too.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd>
+      The scan: <code>found</code>, <code>inTop3</code>, <code>top3SharePct</code>, <code>averageRankWhereFound</code>, the top 5
+      <code>competitors</code>, <code>ranks</code> as rows north to south (<code>null</code> = not in the top 100 there),
+      <code>report</code> (a heatmap link anyone can open) and <code>pointsSpent</code>.
+    </dd>
+  </dl>
+  <h3>Details</h3>
+  <p>
+    A scan costs one point per grid point and takes 1 to 5 minutes; the node waits for it. If several businesses match the name,
+    nothing is spent: the node reports an error and puts the matches in <code>msg.matches</code>, so a <b>catch</b> node can pick
+    one and send it back with <code>msg.cid</code>.
+  </p>
+  <p><i>Get a scan</i> is free and needs no account.</p>
+  <h3>References</h3>
+  <ul>
+    <li><a href="https://pinheat.com/docs/node-red">PinHeat Node-RED guide</a></li>
+    <li><a href="https://pinheat.com/docs/api">PinHeat REST API</a></li>
+  </ul>
+</script>

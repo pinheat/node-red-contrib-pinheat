@@ -1,0 +1,60 @@
+[
+  {
+    "id": "a1c0de5c0a7e0001",
+    "type": "comment",
+    "z": "",
+    "name": "Weekly Google Maps rank check",
+    "info": "Open the **pinheat scan** node, add a PinHeat account with your API key (pinheat.com/dashboard/api), and set the business and keyword.\n\nThe inject node runs every Monday at 08:00. The debug sidebar shows the scan: `inTop3`, `top3SharePct`, `competitors` and the `report` link. A 3 x 3 scan costs 9 points.",
+    "x": 210,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "a1c0de5c0a7e0002",
+    "type": "inject",
+    "z": "",
+    "name": "Mondays 08:00",
+    "props": [],
+    "repeat": "",
+    "crontab": "00 08 * * 1",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 150,
+    "y": 120,
+    "wires": [["a1c0de5c0a7e0003"]]
+  },
+  {
+    "id": "a1c0de5c0a7e0003",
+    "type": "pinheat-scan",
+    "z": "",
+    "name": "",
+    "operation": "run",
+    "account": "",
+    "business": "Franklin Barbecue Austin",
+    "country": "US",
+    "keyword": "bbq",
+    "grid": "3",
+    "spacing": "1",
+    "x": 340,
+    "y": 120,
+    "wires": [["a1c0de5c0a7e0004"]]
+  },
+  {
+    "id": "a1c0de5c0a7e0004",
+    "type": "debug",
+    "z": "",
+    "name": "scan",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 510,
+    "y": 120,
+    "wires": []
+  }
+]

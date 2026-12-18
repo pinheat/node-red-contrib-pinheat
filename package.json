@@ -1,6 +1,6 @@
 {
   "name": "node-red-contrib-pinheat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Node-RED node for local SEO: check where a business ranks on Google Maps from a grid of points around it, with top-3 share and the competitors that win instead.",
   "license": "MIT",
   "author": {
@@ -22,7 +22,10 @@
     "google-maps",
     "rank-tracker",
     "geo-grid",
-    "pinheat"
+    "pinheat",
+    "local-rank-checker",
+    "google-business-profile",
+    "seo"
   ],
   "files": [
     "nodes",

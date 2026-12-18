@@ -68,6 +68,11 @@ with no signup.
 
 Full guide: [pinheat.com/docs/node-red](https://pinheat.com/docs/node-red). REST API: [pinheat.com/docs/api](https://pinheat.com/docs/api)
 
+## Support
+
+Signed in to PinHeat, open a request under [Dashboard → Support](https://pinheat.com/dashboard/support), or email
+support@pinheat.com. Bugs in the node itself: [GitHub issues](https://github.com/pinheat/node-red-contrib-pinheat/issues).
+
 ## License
 
 MIT

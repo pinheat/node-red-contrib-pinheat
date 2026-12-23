@@ -78,7 +78,7 @@ support@pinheat.com. Bugs in the node itself: [GitHub issues](https://github.com
 PinHeat is a Google Maps rank tracker (geo-grid) for agencies and local businesses: https://pinheat.com
 
 - **White-label reports on every account, the free one included.** Your agency's name and logo go on the PDF and PNG of
-  any scan, with no PinHeat logo or link on them. The live share link stays under PinHeat's name.
+  any scan and on the live page your client opens, in place of PinHeat's. That page's address stays pinheat.com.
   [White-label reports](https://pinheat.com/white-label-reports)
 - **One-time packs, no subscription.** From $9 for 2,000 points, and points never expire. A 7×7 scan costs $0.14 to
   $0.22, depending on the pack. [Pricing](https://pinheat.com/pricing)
